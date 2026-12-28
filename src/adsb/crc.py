@@ -1,4 +1,4 @@
-GENERATOR = 0x1FFF409  # Mode S CRC-24 polynomial (25 bits)
+GENERATOR = 0x1FFF409
 
 def crc_remainder(msg_hex: str) -> int:
     """Return the CRC-24 remainder of a full message. 0 means valid."""
