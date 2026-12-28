@@ -14,12 +14,11 @@ def test_modulate_length_and_preamble():
     assert list(s[:16]) == [1,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0]
 
 def test_first_bits_encoding():
-    # DF17 = bits 1,0,0,0,1 -> [1,0] [0,1] [0,1] [0,1] [1,0]
     assert list(modulate(IDENT)[16:26]) == [1,0,0,1,0,1,0,1,1,0]
 
 def test_iq_length_and_clean_signal():
     iq = make_iq(IDENT, snr_db=60, pad=100, seed=1)
     assert len(iq) == 440
     mag = np.abs(iq)
-    assert mag[100] > 0.9        # first preamble pulse
-    assert mag[101] < 0.1        # gap after it
+    assert mag[100] > 0.9    
+    assert mag[101] < 0.1        
