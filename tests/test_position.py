@@ -38,7 +38,6 @@ def test_position_odd_latest():
 def test_same_parity_gives_none():
     assert position_from_pair(EVEN, 0.0, EVEN, 1.0) is None
 
-# --- cross-checks against the pyModeS library ---
 
 def test_ident_matches_pymodes():
     ref = decode(IDENT)
@@ -50,12 +49,11 @@ def test_ident_matches_pymodes():
 
 def test_position_matches_pymodes():
     results = decode([EVEN, ODD], timestamps=[1.0, 2.0])
-    ref = results[1]                              # the pair resolves at the second message
+    ref = results[1]                     
     lat, lon = position_from_pair(EVEN, 1.0, ODD, 2.0)
     assert lat == pytest.approx(ref["latitude"], abs=1e-3)
     assert lon == pytest.approx(ref["longitude"], abs=1e-3)
 
-# --- the whole chain: samples -> messages -> position ---
 
 def test_end_to_end_from_samples():
     stream = np.concatenate([
