@@ -7,14 +7,14 @@ from adsb.tracks import load_states, split_tracks
 from adsb.attacks import make_attacked_dataset
 from adsb.detect import make_features, evaluate, PHYSICS, FEATURES
 
-# detectors are trained once, on the clean training set
+
 train = pd.read_csv("data/processed/train_clean.csv")
 Xtr = make_features(train).dropna()
 thr = Xtr[PHYSICS].quantile(0.999)
 model = IsolationForest(n_estimators=200, random_state=0).fit(Xtr[FEATURES])
 thr_if = np.quantile(-model.score_samples(Xtr[FEATURES]), 0.99)
 
-# same aircraft split as make_dataset.py
+
 tracks = split_tracks(load_states())
 rng = np.random.default_rng(42)
 aircraft = rng.permutation(tracks["icao24"].unique())
