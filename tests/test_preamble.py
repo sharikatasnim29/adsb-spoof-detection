@@ -12,7 +12,7 @@ def test_clean_signal_best_score_at_true_start():
 
 def test_noise_only_has_no_strong_score():
     rng = np.random.default_rng(0)
-    noise_power = 0.1                     # same as 10 dB SNR relative to pulses of strength 1
+    noise_power = 0.1                 
     noise = np.sqrt(noise_power / 2) * (
         rng.standard_normal(5000) + 1j * rng.standard_normal(5000)
     )
