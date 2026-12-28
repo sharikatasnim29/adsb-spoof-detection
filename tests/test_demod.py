@@ -23,7 +23,6 @@ def test_two_messages_in_one_stream():
     assert [m for _, m in found] == [IDENT, EVEN]
 
 def test_noise_never_produces_wrong_message():
-    # At 0 dB many messages get lost, but any message that IS accepted must be correct.
     for seed in range(100):
         mag = np.abs(make_iq(IDENT, snr_db=0, pad=100, seed=seed))
         for _, msg in demodulate(mag):
