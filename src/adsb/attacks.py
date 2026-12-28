@@ -5,7 +5,6 @@ from .tracks import add_features
 R_EARTH = 6_371_000.0
 
 def _destination(lat, lon, bearing_deg, dist_m):
-    """Point reached from (lat, lon) after moving dist_m along a compass bearing."""
     d = dist_m / R_EARTH
     b, p1, l1 = np.radians(bearing_deg), np.radians(lat), np.radians(lon)
     p2 = np.arcsin(np.sin(p1) * np.cos(d) + np.cos(p1) * np.sin(d) * np.cos(b))
@@ -14,7 +13,6 @@ def _destination(lat, lon, bearing_deg, dist_m):
     return np.degrees(p2), np.degrees(l2)
 
 def _inject_jumps(df, track_ids, rng):
-    """Displace one position by 5-50 km. Label that row and the next one."""
     for tid in track_ids:
         idx = df.index[df["track_id"] == tid]
         k = int(rng.integers(2, len(idx) - 2))
@@ -26,7 +24,6 @@ def _inject_jumps(df, track_ids, rng):
         df.loc[[i, j], "attack"] = "jump"
 
 def _inject_velocity(df, track_ids, rng):
-    """Tamper with reported speed and heading for 6-15 consecutive rows."""
     for tid in track_ids:
         idx = df.index[df["track_id"] == tid]
         length = int(rng.integers(6, 16))
@@ -42,9 +39,6 @@ def _inject_velocity(df, track_ids, rng):
         df.loc[seg, "attack"] = "velocity"
 
 def _make_ghosts(df, n, rng, n_points=40, dt=10, noise=0.0):
-    """Fake aircraft on a straight line at constant speed.
-    noise=0 is perfectly clean; noise=1 adds position jitter ~10 m, speed jitter
-    ~0.5 m/s, heading jitter ~0.2 deg and timing jitter +-3 s. Larger = noisier."""
     first_id = df["track_id"].max() + 1
     ghosts = []
     for g in range(n):
@@ -76,7 +70,6 @@ def _make_ghosts(df, n, rng, n_points=40, dt=10, noise=0.0):
     return pd.concat(ghosts, ignore_index=True)
 
 def make_attacked_dataset(clean_tracks, seed=0, n_jump=25, n_velocity=20, n_ghost=20, ghost_noise=0.0):
-    """Return clean tracks + injected attacks, with label/attack columns and features."""
     rng = np.random.default_rng(seed)
     df = clean_tracks.copy()
     df["label"] = 0
