@@ -5,7 +5,7 @@ PHYSICS = ["abs_speed_error", "abs_course_error", "abs_accel", "abs_turn_rate"]
 FEATURES = PHYSICS + ["std_accel", "std_turn", "std_speed_error", "std_course_error"]
 
 def make_features(df: pd.DataFrame, window: int = 8) -> pd.DataFrame:
-    """Per-row features: size of each physical error + how much it wobbles recently."""
+  
     out = pd.DataFrame(index=df.index)
     out["abs_speed_error"] = df["speed_error"].abs()
     out["abs_course_error"] = df["course_error"].abs()
@@ -19,7 +19,7 @@ def make_features(df: pd.DataFrame, window: int = 8) -> pd.DataFrame:
     return np.log10(out + 1e-3)
 
 def evaluate(attack: pd.Series, flags: pd.Series, name: str) -> list:
-    """Per-attack recall and precision, plus the false alarm rate on clean rows."""
+ 
     clean = attack == "none"
     n_clean = int(clean.sum())
     fp = int(flags[clean].sum())
