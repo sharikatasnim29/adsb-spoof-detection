@@ -18,8 +18,8 @@ def make_iq(msg_hex: str, snr_db: float = 20, pad: int = 100, seed=None) -> np.n
 
     rng = np.random.default_rng(seed)
     signal = np.concatenate([np.zeros(pad), modulate(msg_hex), np.zeros(pad)])
-    iq = signal * np.exp(1j * rng.uniform(0, 2 * np.pi))   # unknown carrier phase
-    noise_power = 10 ** (-snr_db / 10)                      # pulse power is 1
+    iq = signal * np.exp(1j * rng.uniform(0, 2 * np.pi))  
+    noise_power = 10 ** (-snr_db / 10)                      
     noise = np.sqrt(noise_power / 2) * (
         rng.standard_normal(len(iq)) + 1j * rng.standard_normal(len(iq))
     )
