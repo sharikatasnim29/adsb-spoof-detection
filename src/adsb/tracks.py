@@ -11,7 +11,6 @@ def haversine_m(lat1, lon1, lat2, lon2):
     return 2 * R_EARTH * np.arcsin(np.sqrt(a))
 
 def bearing_deg(lat1, lon1, lat2, lon2):
-    """Initial compass bearing (0-360, 0 = north) from point 1 to point 2."""
     p1, p2 = np.radians(lat1), np.radians(lat2)
     dl = np.radians(lon2 - lon1)
     x = np.sin(dl) * np.cos(p2)
@@ -25,7 +24,7 @@ def load_states(path="data/raw/opensky_states.csv", min_speed=30.0) -> pd.DataFr
     keep = ["icao24", "callsign", "t", "lat", "lon", "baro_alt",
             "velocity", "true_track", "vertical_rate"]
     df = df[keep].dropna(subset=["t", "lat", "lon", "velocity", "true_track"])
-    df = df[df["velocity"] >= min_speed]          # drop very slow rows (noisy heading)
+    df = df[df["velocity"] >= min_speed]   
     df = df.drop_duplicates(subset=["icao24", "t"])
     return df.reset_index(drop=True)
 
