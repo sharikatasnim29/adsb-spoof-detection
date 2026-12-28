@@ -5,7 +5,7 @@ from adsb.attacks import make_attacked_dataset
 
 tracks = split_tracks(load_states())
 
-# split by AIRCRAFT, not by row, so no flight appears in both sets
+
 rng = np.random.default_rng(42)
 aircraft = rng.permutation(tracks["icao24"].unique())
 train_ids = set(aircraft[: int(0.7 * len(aircraft))])
