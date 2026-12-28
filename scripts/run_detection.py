@@ -9,16 +9,16 @@ train = pd.read_csv("data/processed/train_clean.csv")
 test = pd.read_csv("data/processed/test_attacked.csv")
 test["attack"] = test["attack"].fillna("none")
 
-Xtr = make_features(train).dropna()      # rows with a full set of features
+Xtr = make_features(train).dropna()     
 Xte = make_features(test).dropna()
 attack = test.loc[Xte.index, "attack"]
 print(f"rows used: train {len(Xtr)}, test {len(Xte)}")
 
-# Detector 1: physics rules - thresholds = 99.9th percentile of CLEAN training data
+
 thr = Xtr[PHYSICS].quantile(0.999)
 phys = (Xte[PHYSICS] > thr).any(axis=1)
 
-# Detector 2: Isolation Forest trained on clean data only
+
 model = IsolationForest(n_estimators=200, random_state=0).fit(Xtr[FEATURES])
 thr_if = np.quantile(-model.score_samples(Xtr[FEATURES]), 0.99)   # 1% of training rows flagged
 iso = pd.Series(-model.score_samples(Xte[FEATURES]) > thr_if, index=Xte.index)
